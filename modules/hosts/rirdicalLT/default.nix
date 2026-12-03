@@ -16,6 +16,7 @@
         nixvim
         zsh
         base
+        happ
         rirdical
       ])
       ++ [ ./_hardware-configuration.nix ];

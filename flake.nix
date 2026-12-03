@@ -88,6 +88,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    #Happ
+    happ-nix = {
+      url = "github:d4hl/happ-nix";
+    };
   };
 
   outputs =
