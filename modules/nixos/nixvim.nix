@@ -58,38 +58,48 @@
         };
       };
 
+      extraPlugins = [ pkgs.vimPlugins.eldritch-nvim ];
       extraConfigLua = ''
-        if vim.env.SSH_TTY then
-          local osc52 = require('vim.ui.clipboard.osc52')
-          vim.g.clipboard = {
-            name = 'OSC 52',
-            copy = {
-              ['+'] = osc52.copy('+'),
-              ['*'] = osc52.copy('*'),
-            },
-            -- Many terminals block OSC52 reads, so paste from the unnamed register instead
-            paste = {
-              ['+'] = function() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end,
-              ['*'] = function() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end,
-            },
-          }
-        end
+            if vim.env.SSH_TTY then
+              local osc52 = require('vim.ui.clipboard.osc52')
+              vim.g.clipboard = {
+                name = 'OSC 52',
+                copy = {
+                  ['+'] = osc52.copy('+'),
+                  ['*'] = osc52.copy('*'),
+                },
+                -- Many terminals block OSC52 reads, so paste from the unnamed register instead
+                paste = {
+                  ['+'] = function() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end,
+                  ['*'] = function() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end,
+                },
+              }
+            end
+                require("eldritch").setup({
+          transparent = true,   -- transparent background
+          terminal_colors = true,
+          styles = {
+            sidebars = "transparent",
+            floats = "transparent",
+          },
+        })
+        vim.cmd.colorscheme("eldritch")
       '';
       # ------------------------------------------------------------ Colorscheme
-      colorschemes.catppuccin = {
-        enable = true;
-        settings = {
-          flavour = "mocha";
-          integrations = {
-            blink_cmp = true;
-            gitsigns = true;
-            neotree = true;
-            telescope.enabled = true;
-            which_key = true;
-            treesitter = true;
-          };
-        };
-      };
+      # colorschemes.catppuccin = {
+      #   enable = true;
+      #   settings = {
+      #     flavour = "mocha";
+      #     integrations = {
+      #       blink_cmp = true;
+      #       gitsigns = true;
+      #       neotree = true;
+      #       telescope.enabled = true;
+      #       which_key = true;
+      #       treesitter = true;
+      #     };
+      #   };
+      # };
 
       # ------------------------------------------------------------ Diagnostics
       diagnostic.settings = {
