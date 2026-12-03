@@ -25,6 +25,7 @@
       useUserPackages = true;
       users.rirdical = {
         imports = with config.flake.modules.homeManager; [
+          zen
           git
           fetch
         ];
