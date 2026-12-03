@@ -9,6 +9,7 @@ let
       mapleader = " ";
       maplocalleader = " ";
     };
+    plugins.lazygit.enable = true;
 
     # ---------------------------------------------------------------- Options
     opts = {
@@ -53,7 +54,20 @@ let
         nbsp = "␣";
       };
     };
+    # ------------------------------------------------------------ Now, let me be clear
+    highlight = {
+      TelescopeNormal.bg = "none";
+      TelescopeBorder.bg = "none";
+      TelescopePromptNormal.bg = "none";
+      TelescopeResultsNormal.bg = "none";
+      TelescopePreviewNormal.bg = "none";
+      WhichKeyFloat.bg = "none";
+      OilNormal.bg = "none";
+      BlinkCmpMenu.bg = "none";
+      BlinkCmpDoc.bg = "none";
+    };
 
+    # ------------------------------------------------------------ Colorscheme
     extraPlugins = [ pkgs.vimPlugins.eldritch-nvim ];
     extraConfigLua = ''
           if vim.env.SSH_TTY then
@@ -81,21 +95,6 @@ let
       })
       vim.cmd.colorscheme("eldritch")
     '';
-    # ------------------------------------------------------------ Colorscheme
-    # colorschemes.catppuccin = {
-    #   enable = true;
-    #   settings = {
-    #     flavour = "mocha";
-    #     integrations = {
-    #       blink_cmp = true;
-    #       gitsigns = true;
-    #       neotree = true;
-    #       telescope.enabled = true;
-    #       which_key = true;
-    #       treesitter = true;
-    #     };
-    #   };
-    # };
 
     # ------------------------------------------------------------ Diagnostics
     diagnostic.settings = {
@@ -107,6 +106,12 @@ let
 
     # ---------------------------------------------------------------- Keymaps
     keymaps = [
+      {
+        mode = "n";
+        key = "<leader>gg";
+        action = "<cmd>LazyGit<cr>";
+        options.desc = "LazyGit";
+      }
       # Clear search highlight
       {
         mode = "n";

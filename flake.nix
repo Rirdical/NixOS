@@ -92,6 +92,23 @@
     happ-nix = {
       url = "github:d4hl/happ-nix";
     };
+    # MX Master 4 Software
+    juhradial-mx.url = "github:JuhLabs/juhradial-mx";
+    # Nixcord
+    nixcord = {
+      url = "github:4evy/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Luciole
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Umbriel
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
+    };
+
   };
 
   outputs =
