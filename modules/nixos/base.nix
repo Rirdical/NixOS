@@ -139,7 +139,7 @@
       fd
       ripgrep
       file
-      jg
+      jq
       btop
       bat
       curl
