@@ -121,6 +121,7 @@
     fonts.packages = with pkgs; [
       nerd-fonts.jetbrains-mono
     ];
+    security.polkit.enable = true;
     #---------------------------------------------------------------
 
     #---------------------------------------------------------------
@@ -135,6 +136,12 @@
     # Programs
     #---------------------------------------------------------------
     environment.systemPackages = with pkgs; [
+      fd
+      ripgrep
+      file
+      jg
+      btop
+      bat
       curl
       pipewire
       wireplumber
@@ -148,6 +155,7 @@
       nh
       lsd
       zoxide
+      polkit_gnome
     ];
   };
 }

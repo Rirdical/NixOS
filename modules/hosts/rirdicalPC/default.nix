@@ -47,8 +47,6 @@
       };
     };
 
-    security.polkit.enable = true;
-
     #---------------------------------------------------------------
 
     #---------------------------------------------------------------
@@ -87,6 +85,43 @@
     #---------------------------------------------------------------
     environment.systemPackages = with pkgs; [
       noctalia
+      bibata-cursors
+      wine64Packages.stableFull
+      winetricks
+      protontricks
+      docker-compose
+      xwayland-satellite
+      nextcloud-client
+      qt6Packages.qt6ct
+      libsForQt5.qt5ct
+      mpv
+      nwg-look
+      obsidian
+      gdu
+      easyeffects
+      ffmpeg
+      ffmpegthumbnailer
+      ffmpeg-headless
+      webp-pixbuf-loader
+      swayimg
+      nomacs
+      lmstudio
+      intiface-central
+      unrar
+      nodejs
+      rocmPackages.rocm-smi
+      radeontop
+      localsend
+      usbutils
+      exfatprogs
+      telegram-desktop
+      p7zip
+      unzip
+      zip
+      kdePackages.ark
+      vimhjkl
+      satty
+      wl-clipboard
     ];
     #---------------------------------------------------------------
   };
