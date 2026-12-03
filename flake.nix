@@ -108,7 +108,8 @@
     umbriel = {
       url = "github:noctalia-dev/umbriel";
     };
-
+    disko.url = "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

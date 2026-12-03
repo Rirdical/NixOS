@@ -6,7 +6,11 @@
 {
   flake.nixosConfigurations.rirdicalPC = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = { inherit inputs; };
-    modules = [ config.flake.modules.nixos.rirdicalPC ];
+    modules = [
+      config.flake.modules.nixos.rirdicalPC
+      inputs.disko.nixosModules.disko
+      ./_disko.nix
+    ];
   };
 
   flake.modules.nixos.rirdicalPC = { pkgs, ... }: {
