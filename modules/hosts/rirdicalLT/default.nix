@@ -32,6 +32,7 @@
           zen
           git
           fetch
+          gnome-extensions
         ];
         home.stateVersion = "26.11";
       };
@@ -70,6 +71,7 @@
 
     #---------------------------------------------------------------
     environment.systemPackages = with pkgs; [
+      vimhjkl
       gnome-tweaks
     ];
     #---------------------------------------------------------------
