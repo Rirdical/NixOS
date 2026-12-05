@@ -46,9 +46,10 @@
         ];
       };
     };
+    hardware.steam-hardware.enable = true;
+    hardware.enableRedistributableFirmware = true;
 
     #---------------------------------------------------------------
-
     #---------------------------------------------------------------
     # Services
     services = {
@@ -74,7 +75,10 @@
     #---------------------------------------------------------------
     # Programs
     programs = {
-      steam.enable = true;
+      steam = {
+        enable = true;
+        remotePlay.openFirewall = true;
+      };
       umbriel.enable = true;
       xwayland.enable = true;
       appimage.enable = true;
@@ -84,6 +88,7 @@
 
     #---------------------------------------------------------------
     environment.systemPackages = with pkgs; [
+      iw
       noctalia
       bibata-cursors
       wine64Packages.stableFull
@@ -122,6 +127,7 @@
       vimhjkl
       satty
       wl-clipboard
+      # discord
     ];
     #---------------------------------------------------------------
   };

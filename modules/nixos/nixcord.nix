@@ -3,7 +3,7 @@
     imports = [ inputs.nixcord.nixosModules.nixcord ];
     programs.nixcord = {
       enable = true;
-      user = "Rirdical";
+      user = "rirdical";
       discord.vencord.enable = true;
       config.plugins.hideMedia.enable = true;
     };

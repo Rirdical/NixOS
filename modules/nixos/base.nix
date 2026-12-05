@@ -5,6 +5,8 @@
       "flakes"
     ];
     nixpkgs.config.allowUnfree = true;
+    environment.variables.NIXPKGS_ALLOW_UNFREE = "1";
+    nix.settings.pure-eval = false;
 
     #---------------------------------------------------------------
     # Time and shit
@@ -52,12 +54,12 @@
     # enable bluetooth and enable fastconnection
     hardware.bluetooth = {
       enable = true;
-      powerOnBoot = false;
+      powerOnBoot = true;
       settings = {
         General = {
           FastConnectable = "true";
-          Experimental = "true";
-          AlwaysPairable = "true";
+          # Experimental = "true";
+          # AlwaysPairable = "true";
         };
         Policy = {
           AutoEnable = "false";

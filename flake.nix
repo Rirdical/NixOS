@@ -88,9 +88,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    # #Happ
+    # happ-nix = {
+    #   url = "github:d4hl/happ-nix";
+    # };
     #Happ
-    happ-nix = {
-      url = "github:d4hl/happ-nix";
+    happ = {
+      url = "github:Rirdical/happ-nixos";
+      flake = false;
     };
     # MX Master 4 Software
     juhradial-mx.url = "github:JuhLabs/juhradial-mx";
