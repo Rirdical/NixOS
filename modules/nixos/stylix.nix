@@ -12,8 +12,7 @@
 
       targets = {
         gtk.enable = true;
-        qt.enable = true;
-        gnome.enable = true;
+        qt.enable = false;
       };
     };
   };

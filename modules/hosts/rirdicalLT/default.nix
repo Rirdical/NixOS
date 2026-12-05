@@ -19,10 +19,23 @@
         happ
         rirdical
       ])
-      ++ [ ./_hardware-configuration.nix ];
+      ++ [ ./_hardware-configuration.nix ]
+      ++ [ inputs.home-manager.nixosModules.home-manager ];
 
     networking.hostName = "rirdicalLT";
 
+    home-manager = {
+      useGlobalPkgs = true;
+      useUserPackages = true;
+      users.rirdical = {
+        imports = with config.flake.modules.homeManager; [
+          zen
+          git
+          fetch
+        ];
+        home.stateVersion = "26.11";
+      };
+    };
     #---------------------------------------------------------------
     # Misc
     hardware.enableRedistributableFirmware = true;
