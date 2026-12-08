@@ -39,6 +39,7 @@
           zen
           git
           fetch
+          frameloader
         ];
         home.stateVersion = "26.11";
       };
@@ -96,6 +97,12 @@
       xwayland.enable = true;
       appimage.enable = true;
       gamemode.enable = true;
+      # services.sunshine = {
+      #   enable = true;
+      #   autoStart = true;
+      #   openFirewall = true;
+      #   capSysAdmin = false;
+      # };
     };
     #---------------------------------------------------------------
 
@@ -141,6 +148,8 @@
       satty
       wl-clipboard
       # discord
+      python3
+      papirus-icon-theme
     ];
     #---------------------------------------------------------------
   };
