@@ -40,6 +40,7 @@
           git
           fetch
           frameloader
+          framecontrol
         ];
         home.stateVersion = "26.11";
       };
