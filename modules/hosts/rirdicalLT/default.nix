@@ -56,6 +56,13 @@
     networking.nftables.enable = true;
     networking.firewall.trustedInterfaces = [ "waydroid" ];
     boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+    hardware.bluetooth = {
+      settings = {
+        Policy = {
+          AutoEnable = "false";
+        };
+      };
+    };
     #---------------------------------------------------------------
 
     #---------------------------------------------------------------

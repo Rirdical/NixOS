@@ -61,9 +61,6 @@
           # Experimental = "true";
           # AlwaysPairable = "true";
         };
-        Policy = {
-          AutoEnable = "false";
-        };
       };
     };
     #---------------------------------------------------------------

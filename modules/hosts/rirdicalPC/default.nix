@@ -63,7 +63,21 @@
     };
     hardware.steam-hardware.enable = true;
     hardware.enableRedistributableFirmware = true;
-
+    hardware.wirelessRegulatoryDatabase = true;
+    boot.extraModprobeConfig = ''
+      options cfg80211 ieee80211_regdom=CH
+    '';
+    hardware.bluetooth = {
+      settings = {
+        Policy = {
+          AutoEnable = "true";
+        };
+      };
+    };
+    hardware.graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
     #---------------------------------------------------------------
     #---------------------------------------------------------------
     # Services
@@ -84,6 +98,11 @@
       flatpak.enable = true;
       xserver.videoDriver = "amdgpu";
 
+      sunshine = {
+        enable = true;
+        autoStart = false;
+        openFirewall = true;
+      };
     };
     #---------------------------------------------------------------
 
@@ -98,12 +117,6 @@
       xwayland.enable = true;
       appimage.enable = true;
       gamemode.enable = true;
-      # services.sunshine = {
-      #   enable = true;
-      #   autoStart = true;
-      #   openFirewall = true;
-      #   capSysAdmin = false;
-      # };
     };
     #---------------------------------------------------------------
 
@@ -148,9 +161,19 @@
       vimhjkl
       satty
       wl-clipboard
-      # discord
       python3
       papirus-icon-theme
+      portprotonqt
+      grim
+      slurp
+      v2rayn
+      jdk
+      (pkgs.prismlauncher.override {
+        additionalLibs = with pkgs; [
+          libGL
+          openvr
+        ];
+      })
     ];
     #---------------------------------------------------------------
   };
