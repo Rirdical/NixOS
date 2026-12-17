@@ -4,14 +4,14 @@
   ...
 }:
 {
-  flake.nixosConfigurations.rirdicalPC = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.rirdicalVR = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = { inherit inputs; };
     modules = [
-      config.flake.modules.nixos.rirdicalPC
+      config.flake.modules.nixos.rirdicalVR
     ];
   };
 
-  flake.modules.nixos.rirdicalPC = { pkgs, ... }: {
+  flake.modules.nixos.rirdicalVR = { pkgs, ... }: {
     imports =
       (with config.flake.modules.nixos; [
         # mx-master
