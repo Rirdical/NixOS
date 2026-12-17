@@ -5,67 +5,33 @@
 }:
 {
   flake.homeConfigurations.rirdicalVR = inputs.home-manager.lib.homeManagerConfiguration {
-    specialArgs = { inherit inputs; };
+    pkgs = import inputs.nixpkgs {
+      system = "aarch64-linux";
+      config.allowUnfree = true;
+    };
+    extraSpecialArgs = { inherit inputs; };
     modules = [
-      config.flake.modules.nixos.rirdicalVR
+      config.flake.modules.homeManager.rirdicalVR
     ];
   };
 
-  flake.modules.nixos.rirdicalVR = { pkgs, ... }: {
-    imports =
-      (with config.flake.modules.nixos; [
-        # mx-master
-        # luciole
-        # nixcord
-        # stylix
-        # nixvim
-        # zsh
-        # base
-        # happ
-        # rirdical
-      ])
-      ++ [ inputs.home-manager.nixosModules.home-manager ];
-
-    networking.hostName = "rirdicalVR";
-
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      users.rirdical = {
-        imports = with config.flake.modules.homeManager; [
-          # zen
-          # git
-          # fetch
-          # frameloader
-          # framecontrol
-        ];
-        home.packages = with pkgs; [
-          git
-          yazi
-
-        ];
-        home.stateVersion = "26.11";
-      };
-    };
-    #---------------------------------------------------------------
-    # Misc
-    #---------------------------------------------------------------
-    #---------------------------------------------------------------
-    # Services
-    services = {
-    };
-    #---------------------------------------------------------------
-
-    #---------------------------------------------------------------
-    # Programs
-    programs = {
-    };
-    #---------------------------------------------------------------
-
-    #---------------------------------------------------------------
-    environment.systemPackages = with pkgs; [
+  flake.modules.homeManager.rirdicalVR = { pkgs, ... }: {
+    imports = with config.flake.modules.homeManager; [
+      # zen
+      # git
+      # fetch
+      # frameloader
+      # framecontrol
     ];
-    #---------------------------------------------------------------
-  };
 
+    home.username = "steamos";
+    home.homeDirectory = "/home/steamos";
+    home.stateVersion = "26.11";
+    programs.home-manager.enable = true;
+
+    home.packages = with pkgs; [
+      git
+      yazi
+    ];
+  };
 }
