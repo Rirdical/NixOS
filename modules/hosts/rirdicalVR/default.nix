@@ -20,7 +20,6 @@
       # zen
       git
       fetch
-      happ
       # frameloader
       # framecontrol
     ];
