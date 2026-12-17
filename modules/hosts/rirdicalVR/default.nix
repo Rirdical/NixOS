@@ -18,8 +18,8 @@
   flake.modules.homeManager.rirdicalVR = { pkgs, ... }: {
     imports = with config.flake.modules.homeManager; [
       # zen
-      # git
-      # fetch
+      git
+      fetch
       # frameloader
       # framecontrol
     ];
