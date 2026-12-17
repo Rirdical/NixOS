@@ -20,6 +20,7 @@
       # zen
       git
       fetch
+      happ
       # frameloader
       # framecontrol
     ];
@@ -32,6 +33,20 @@
     home.packages = with pkgs; [
       git
       yazi
+      fd
+      ripgrep
+      file
+      jq
+      btop
+      bat
+      herdr
+      wget
+      lsd
+      zoxide
+      kitty
+      carapace
+      fzf
+      lazygit
     ];
   };
 }
