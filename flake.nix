@@ -94,7 +94,10 @@
       flake = false;
     };
     # MX Master 4 Software
-    juhradial-mx.url = "github:JuhLabs/juhradial-mx";
+    juhradial-mx = {
+      url = "github:JuhLabs/juhradial-mx";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Nixcord
     nixcord = {
       url = "github:4evy/nixcord";

@@ -172,6 +172,7 @@
         additionalLibs = with pkgs; [
           libGL
           openvr
+          util-linux.lib
         ];
       })
     ];
