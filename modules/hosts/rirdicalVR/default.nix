@@ -4,7 +4,7 @@
   ...
 }:
 {
-  flake.homeConfiguration.rirdicalVR = inputs.home-manager.lib.homeManagerConfiguration {
+  flake.homeConfigurations.rirdicalVR = inputs.home-manager.lib.homeManagerConfiguration {
     specialArgs = { inherit inputs; };
     modules = [
       config.flake.modules.nixos.rirdicalVR
